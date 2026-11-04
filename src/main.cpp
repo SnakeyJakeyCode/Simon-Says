@@ -4,8 +4,9 @@ const int ledPins[4] = {16, 17, 18, 19};
 const int buttonPins[4] = {25, 26, 27, 32};
 const int buzzerPin = 23;
 const int freqArray[4] = {320, 420, 520, 620};
+const int seqSize = 20; //define how many seq or "rounds" for our game
 int counter = 0;
-int sequence[20] = {}; // to hold the seq of numbers
+int sequence[seqSize] = {}; // to hold the seq of numbers
 
 void playColour(int c)
 {
@@ -15,6 +16,77 @@ void playColour(int c)
   delay(500);                     // 0.5 sec
   digitalWrite(ledPins[c], LOW);  // then turn off
   noTone(buzzerPin);              // turn off tone
+  delay(300);
+}
+
+int waitForPress()
+{
+  int found = -1; // set the button press as -1
+
+
+  while (found == -1)  // button isnt prssed we neeed to play the seq
+  {
+    
+    for (int i = 0; i < 4; i ++) {
+      bool pressed = digitalRead(buttonPins[i]) == LOW;
+      if (pressed) {
+        digitalWrite(ledPins[i],HIGH); // turn the led on
+        found = i;    
+      }
+    }  
+  }
+  while (digitalRead(buttonPins[found]) == LOW) { // while the button is held down
+    digitalWrite(ledPins[found],HIGH);
+    //wait until its released?
+    // lol all lines underneath are redudent casue it will be high anyway so it breaks
+    // keep it held
+    //if (digitalRead(buttonPins[found]) == HIGH) { // then once button is released
+      // its released 
+      //break; // break from while 
+    //}
+  }
+    digitalWrite(ledPins[found],LOW);
+    // turn the led off
+
+  return found; // then return the found value 
+}
+
+void gameLoop () {
+  //need tasks , one is show the colour on the seq
+  // then the other taks is to get the player to repeat it 
+  /*
+  for each colour in the show seq do something 
+  */
+ // load a random value into the seq
+ //start the round so new random numbers in seq
+  for (int i = 0; i < seqSize; i++) // new ranodm seq of 20 values
+  {
+    sequence[i] = random(0,4);
+    Serial.print(sequence[i]);
+  }
+
+  //go through every value 
+
+  // then we need a way to play rounds so the current colour, or val
+  // light the led and buzzer through the seqm since its a vlaue of 0-3 that corresponds to the led array
+  //wait for user input
+  // check every press if the user input is what is expected 
+
+
+  /*player repeats 
+  for each colour in thee seq do something
+  if it s wrong end the seq and show the end game / wrong seq
+  how do u know if they are all right do a check wiht the seq array
+  
+  have a array that shows the random numbers from 1 -4 (our leds) then store it in a array up to 20 
+  values then once we reach the end of the 20 values break out and show you won i.e. print to terminal
+  and led seqtinatilly quick light up for complete 
+
+  */
+
+
+
+
 }
 
 void setup()
@@ -36,14 +108,28 @@ void setup()
   pinMode(buzzerPin, OUTPUT);
 
   sequence[0] = 1;
-  sequence[1] = 1;
-  sequence[2] = 1;
+  sequence[1] = 2;
+  sequence[2] = 3;
   counter = 3;
   for (int i = 0; i < counter; i++)
   {
+    int playedColourButton = sequence[i];
     playColour(sequence[i]);
-    delay(10);
+    int userInput = waitForPress();
+    Serial.println(userInput);
+    if (userInput == playedColourButton) {
+      // check if the played oclour seq matchs the wait for press option 
+      // then press the next
+      Serial.println("Correct");
+    }
+    else {
+      // so if they dont match we need to break out of the loop
+      Serial.println("Wrong");    
+    }
+
+    delay(500);
   }
+  gameLoop();
 }
 
 void loop()
@@ -64,35 +150,20 @@ void loop()
   if (anyButtonPressed == false)
   {
     noTone(buzzerPin);
-    Serial.println("No tone");
+    //Serial.println("No tone");
   }
   delay(10);
 }
 
 // need to wait for press
-int waitForPress()
-{
-  int found = -1;
 
-  while (found == -1)
-  {
-    for (int i = 0; i)
-  }
-}
 // return an int on what the button was pressed
 // keep looping antil we find a buttpon pressed
 // check each of the buttons if one is prssed rememeber the index
 // wiat until its released
 // then reutrn the index
 
-void gameLoop()
-{
-  while
-    sequence < maxValue                               // this is the max of our seq 20
-                   digitalRead(buttonPins[i] == LOW); // need to read  the user pin
-                                                      // then call the playcolour funciton and iterator and what for the user input
-                                                      // wait for the presss to occur then wait for the release
-}
+
 
 // general loop
 // for each of the 4 colours
