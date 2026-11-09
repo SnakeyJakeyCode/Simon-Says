@@ -61,11 +61,16 @@ int waitForPress()
   return found; // then return the found value
 }
 
-void gameOver() {
-  int numberOfTimesToShow = 3;
-  int ledArrayValues = 4;
+
+void gameOver(int x) {
+  //takes a int for the rounds so we can show the score
+  int numberOfTimesToShow = 3; //number of time to show the leds flicker
+  int ledArrayValues = 4; // depending on the size of array for the leds go through them
   // game over seq is 
   //flash all the lights at the same time
+
+  Serial.printf("Your score is: %d Good Job! \n! ", x); 
+
   for (int i = 0; i < numberOfTimesToShow; i++) // total number of times 
   {
     // want to flash it for 3 times so do another for loop
@@ -86,9 +91,6 @@ void gameOver() {
     }
     // then turn the buzzer off 
     noTone(buzzerPin);
-    
-    
-    
   }
 }
 
@@ -105,7 +107,7 @@ void gameLoop()
   for (int i = 0; i < seqSize; i++) // new ranodm seq of 20 values
   {
     sequence[i] = random(0, 4);
-    Serial.print(sequence[i]);
+    //Serial.print(sequence[i]);
   }
 
   // display the colour
@@ -144,7 +146,13 @@ void gameLoop()
       else
       {
         Serial.printf("Wrong press!\n");
-        gameOver();
+        
+        
+        // when we call the game over pass the score value in
+        
+        int scoreValue = counter - 1; // we minus one cause the round counter is intialised as 1, and they
+        // and they didnt fail on 5th round, they completed the 4th round. 
+        gameOver(scoreValue); // show the completed rounds
         error = 1; 
         return;
       }
