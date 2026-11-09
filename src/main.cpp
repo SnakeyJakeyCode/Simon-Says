@@ -60,6 +60,15 @@ int waitForPress()
   return found; // then return the found value
 }
 
+void gameOver() {
+  // game over seq is 
+  // go through the lights and flash them all 
+  for (int i = 0; i < 4; i++)
+  {
+    playColour(i);
+  }
+}
+
 void gameLoop()
 {
   int error = 0;
@@ -112,11 +121,14 @@ void gameLoop()
       else
       {
         Serial.printf("Wrong press!\n");
-        // trigger the error seq
+        gameOver();
+        error = 1; 
+        return;
       }
     }
   }
 }
+
 
 // round counter
 //  for (int counter = 1; counter < seqSize; counter++) {
@@ -213,30 +225,21 @@ void setup()
 
       delay(500);
     } */
-  gameLoop();
 }
+
 
 void loop()
 {
-  bool anyButtonPressed = false;
-  for (int i = 0; i < 4; i++)
-  {
-    bool pressed = digitalRead(buttonPins[i]) == LOW;
-    if (pressed == true)
-    {
-      anyButtonPressed = true;
-      tone(buzzerPin, freqArray[i]);
-    }
-    digitalWrite(ledPins[i], pressed);
-    if (pressed)
-      Serial.println(i);
+  // get user input to start 
+  Serial.println("Press a button to start!");
+  int startPress = waitForPress();
+  if (startPress >= 0) {
+    gameLoop();
   }
-  if (anyButtonPressed == false)
-  {
-    noTone(buzzerPin);
-    // Serial.println("No tone");
-  }
-  delay(10);
+  // ask the user for a input then go into game loop
+  // if they make a error break out of game loop 
+  // play game over
+  //start again ask user
 }
 
 // need to wait for press
