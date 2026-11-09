@@ -4,6 +4,7 @@ const int ledPins[4] = {16, 17, 18, 19};
 const int buttonPins[4] = {25, 26, 27, 32};
 const int buzzerPin = 23;
 const int freqArray[4] = {320, 420, 520, 620};
+const int gameOverTone = 200;
 const int seqSize = 20; // define how many seq or "rounds" for our game
 int counter = 0;
 int sequence[seqSize] = {}; // to hold the seq of numbers
@@ -61,11 +62,33 @@ int waitForPress()
 }
 
 void gameOver() {
+  int numberOfTimesToShow = 3;
+  int ledArrayValues = 4;
   // game over seq is 
-  // go through the lights and flash them all 
-  for (int i = 0; i < 4; i++)
+  //flash all the lights at the same time
+  for (int i = 0; i < numberOfTimesToShow; i++) // total number of times 
   {
-    playColour(i);
+    // want to flash it for 3 times so do another for loop
+    // turn them on 
+    // then wait a few seconds while they off to turn them on again 
+    delay(400);
+    tone(buzzerPin, gameOverTone); // turn the buzzer on as well
+    for (int y = 0; y < ledArrayValues; y++) // we want them to flash for 4 times
+    {
+      digitalWrite(ledPins[y], HIGH); // turn them all on 
+      
+    }
+    delay(400); // wait a few sec till we turn them off
+    for (int j = 0; j < ledArrayValues; j++)
+    {
+      digitalWrite(ledPins[j],LOW); // then turn them all off
+      
+    }
+    // then turn the buzzer off 
+    noTone(buzzerPin);
+    
+    
+    
   }
 }
 
@@ -129,60 +152,6 @@ void gameLoop()
   }
 }
 
-
-// round counter
-//  for (int counter = 1; counter < seqSize; counter++) {
-//    //we are now in the round
-//    //display the round
-//    //error detected = 1
-//    // error not detected = 0
-//    // do a check to see if
-//    //check if we havent had a error yet
-//    if (error == 0) {
-//      // plpay the round, round will increment the seq
-//      // this doesnt make sense
-//      int round += sequence[counter];
-//      playColour(round); // play the colour and then play the wait for press
-//      int foundValue = waitForPress();
-//      if (foundValue == playColour) { // if they match continue to the next light to flash
-//        continue;
-//      }
-//      else { // if they didnt match set the error to 1
-//        error = 1;
-//      }
-//    }
-//    else if(error == 1) { // if we have a error detetcted trigger the error seq
-//      //play the game over seq
-//    }
-//  }
-
-/*
-// show for each slot from 0 up to the end of the seq then do a call
-repeat each slot from 0 up to the seq its currently on
-get a press with the button press funciton / wait fore press func
-if it doesnt match
-  trigger error seq
-
-*/
-
-// go through every value
-
-// then we need a way to play rounds so the current colour, or val
-// light the led and buzzer through the seqm since its a vlaue of 0-3 that corresponds to the led array
-// wait for user input
-// check every press if the user input is what is expected
-
-/*player repeats
-for each colour in thee seq do something
-if it s wrong end the seq and show the end game / wrong seq
-how do u know if they are all right do a check wiht the seq array
-
-have a array that shows the random numbers from 1 -4 (our leds) then store it in a array up to 20
-values then once we reach the end of the 20 values break out and show you won i.e. print to terminal
-and led seqtinatilly quick light up for complete
-
-*/
-
 void setup()
 {
   Serial.begin(115200);
@@ -200,31 +169,6 @@ void setup()
 
   // declare the buzzerPin
   pinMode(buzzerPin, OUTPUT);
-
-  /*   sequence[0] = 1;
-    sequence[1] = 2;
-    sequence[2] = 3;
-    counter = 3;
-    for (int i = 0; i < counter; i++)
-    {
-      int playedColourButton = sequence[i];
-      playColour(sequence[i]);
-      int userInput = waitForPress();
-      Serial.println(userInput);
-      if (userInput == playedColourButton)
-      {
-        // check if the played oclour seq matchs the wait for press option
-        // then press the next
-        Serial.println("Correct");
-      }
-      else
-      {
-        // so if they dont match we need to break out of the loop
-        Serial.println("Wrong");
-      }
-
-      delay(500);
-    } */
 }
 
 
@@ -233,9 +177,10 @@ void loop()
   // get user input to start 
   Serial.println("Press a button to start!");
   int startPress = waitForPress();
-  if (startPress >= 0) {
+  if (startPress >= 0 && startPress < 4) {
     gameLoop();
   }
+  
   // ask the user for a input then go into game loop
   // if they make a error break out of game loop 
   // play game over
