@@ -48,7 +48,11 @@ int waitForPress()
     // break; // break from while
     //}
   }
+  //add some delay for the switch bouncing so it doesnt detect the same button pressed
+  
+
   digitalWrite(ledPins[found], LOW);
+  delay(50);
   // turn the led off
 
   return found; // then return the found value
@@ -72,8 +76,10 @@ void gameLoop()
 
   // display the colour
   //  round 1 is counter 0 as its first index
+  // round loop
   for (int counter = 1; counter < seqSize + 1; counter++)
   {
+    //show looop
     Serial.printf("Round: %d \n", counter);
     for (int k = 0; k < counter; k++)
     {
@@ -86,6 +92,10 @@ void gameLoop()
     for (int j = 0; j < counter; j++)
     {
       int foundPress = waitForPress();
+
+      Serial.printf("what was pressed: %d", foundPress);
+      Serial.printf("Expected: %d", sequence[j]);
+
       if (foundPress == sequence[j]) {
         Serial.printf("Correct match!\n");
       }
@@ -171,7 +181,7 @@ void setup()
   // declare the buzzerPin
   pinMode(buzzerPin, OUTPUT);
 
-  sequence[0] = 1;
+/*   sequence[0] = 1;
   sequence[1] = 2;
   sequence[2] = 3;
   counter = 3;
@@ -194,7 +204,7 @@ void setup()
     }
 
     delay(500);
-  }
+  } */
   gameLoop();
 }
 
