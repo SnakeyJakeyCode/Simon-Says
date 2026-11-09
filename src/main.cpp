@@ -36,6 +36,7 @@ int waitForPress()
       }
     }
   }
+
   while (digitalRead(buttonPins[found]) == LOW)
   { // while the button is held down
     digitalWrite(ledPins[found], HIGH);
@@ -71,13 +72,32 @@ void gameLoop()
 
   // display the colour
   //  round 1 is counter 0 as its first index
-  for (int counter = 1; counter < seqSize; counter++)
+  for (int counter = 1; counter < seqSize + 1; counter++)
   {
-    Serial.printf("") for (int k = 0; k < counter; k++)
+    Serial.printf("Round: %d \n", counter);
+    for (int k = 0; k < counter; k++)
     {
-      sequence[k]
+      int roundColour = sequence[k];
+      playColour(roundColour);
+      // show the whole seq then wait for the press after the whole seq is displayed
     }
+    // now do a press looop 
+    // after we show the colours 
+    for (int j = 0; j < counter; j++)
+    {
+      int foundPress = waitForPress();
+      if (foundPress == sequence[j]) {
+        Serial.printf("Correct match!\n");
+      }
+      else 
+      {
+        Serial.printf("Wrong press!\n");
+        // trigger the error seq
+      }
+    } 
   }
+}
+    
 
   // round counter
   //  for (int counter = 1; counter < seqSize; counter++) {
@@ -131,7 +151,7 @@ void gameLoop()
   and led seqtinatilly quick light up for complete
 
   */
-}
+
 
 void setup()
 {
