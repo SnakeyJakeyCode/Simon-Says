@@ -33,14 +33,14 @@ int waitForPress()
       if (pressed)
       {
         digitalWrite(ledPins[i], HIGH); // turn the led on
-        tone(buzzerPin, freqArray[i]); // turn on the tone for the same index as the led
+        tone(buzzerPin, freqArray[i]);  // turn on the tone for the same index as the led
         found = i;
       }
     }
   }
   delay(50); // add a delay for when a button is pressed
   // i.e. before button is released and do a check wait a sec for it to settle
-  // before setting the button pin to found 
+  // before setting the button pin to found
   while (digitalRead(buttonPins[found]) == LOW)
   { // while the button is held down
     digitalWrite(ledPins[found], HIGH);
@@ -54,42 +54,51 @@ int waitForPress()
   }
   // add some delay for the switch bouncing so it doesnt detect the same button pressed
   digitalWrite(ledPins[found], LOW);
-  noTone(buzzerPin);  // turn off the noise
+  noTone(buzzerPin); // turn off the noise
   delay(50);
   // turn the led off
 
   return found; // then return the found value
 }
+void gameWin() {
+  Serial.printf("YOU WON!");
+  for (int i = 0; i < ledPins.size(); i++)
+  {
+     digitalWrite(ledPins[i], HIGH);
+     delay(100);
+     digitalWrite(ledPins[i], LOW);
+  }
+  
+  return;
+}
 
+void gameOver(int x)
+{
+  // takes a int for the rounds so we can show the score
+  int numberOfTimesToShow = 3; // number of time to show the leds flicker
+  int ledArrayValues = 4;      // depending on the size of array for the leds go through them
+  // game over seq is
+  // flash all the lights at the same time
 
-void gameOver(int x) {
-  //takes a int for the rounds so we can show the score
-  int numberOfTimesToShow = 3; //number of time to show the leds flicker
-  int ledArrayValues = 4; // depending on the size of array for the leds go through them
-  // game over seq is 
-  //flash all the lights at the same time
+  Serial.printf("Your score is: %d Good Job! \n! ", x);
 
-  Serial.printf("Your score is: %d Good Job! \n! ", x); 
-
-  for (int i = 0; i < numberOfTimesToShow; i++) // total number of times 
+  for (int i = 0; i < numberOfTimesToShow; i++) // total number of times
   {
     // want to flash it for 3 times so do another for loop
-    // turn them on 
-    // then wait a few seconds while they off to turn them on again 
+    // turn them on
+    // then wait a few seconds while they off to turn them on again
     delay(400);
-    tone(buzzerPin, gameOverTone); // turn the buzzer on as well
+    tone(buzzerPin, gameOverTone);           // turn the buzzer on as well
     for (int y = 0; y < ledArrayValues; y++) // we want them to flash for 4 times
     {
-      digitalWrite(ledPins[y], HIGH); // turn them all on 
-      
+      digitalWrite(ledPins[y], HIGH); // turn them all on
     }
     delay(400); // wait a few sec till we turn them off
     for (int j = 0; j < ledArrayValues; j++)
     {
-      digitalWrite(ledPins[j],LOW); // then turn them all off
-      
+      digitalWrite(ledPins[j], LOW); // then turn them all off
     }
-    // then turn the buzzer off 
+    // then turn the buzzer off
     noTone(buzzerPin);
   }
 }
@@ -107,13 +116,13 @@ void gameLoop()
   for (int i = 0; i < seqSize; i++) // new ranodm seq of 20 values
   {
     sequence[i] = random(0, 4);
-    //Serial.print(sequence[i]);
+    // Serial.print(sequence[i]);
   }
 
   // display the colour
   //  round 1 is counter 0 as its first index
   // round loop
-  
+
   for (int counter = 1; counter < seqSize + 1; counter++)
   {
     delay(800); // add a delay between the rounds at the start
@@ -123,7 +132,7 @@ void gameLoop()
     {
       // as we increment k, we go up in our seq
       int roundColour = sequence[k];
-      // then we play that colour 
+      // then we play that colour
       playColour(roundColour);
       // show the whole seq then wait for the press after the whole seq is displayed
     }
@@ -131,9 +140,9 @@ void gameLoop()
     // after we show the colours
     for (int j = 0; j < counter; j++)
     {
-      // then we call wait for press function 
-      // this will increment also up to the round we on 
-      // show the correct amount of colours 
+      // then we call wait for press function
+      // this will increment also up to the round we on
+      // show the correct amount of colours
       int foundPress = waitForPress();
 
       Serial.printf("what was pressed: %d\n", foundPress);
@@ -142,18 +151,20 @@ void gameLoop()
       if (foundPress == sequence[j])
       {
         Serial.printf("Correct match!\n");
+        /* if (counter == seqSize) {
+          gameWin();
+        } */
       }
       else
       {
         Serial.printf("Wrong press!\n");
-        
-        
+
         // when we call the game over pass the score value in
-        
+
         int scoreValue = counter - 1; // we minus one cause the round counter is intialised as 1, and they
-        // and they didnt fail on 5th round, they completed the 4th round. 
+        // and they didnt fail on 5th round, they completed the 4th round.
         gameOver(scoreValue); // show the completed rounds
-        error = 1; 
+        error = 1;
         return;
       }
     }
@@ -179,20 +190,20 @@ void setup()
   pinMode(buzzerPin, OUTPUT);
 }
 
-
 void loop()
 {
-  // get user input to start 
+  // get user input to start
   Serial.println("Press a button to start!");
   int startPress = waitForPress();
-  if (startPress >= 0 && startPress < 4) {
+  if (startPress >= 0 && startPress < 4)
+  {
     gameLoop();
   }
-  
+
   // ask the user for a input then go into game loop
-  // if they make a error break out of game loop 
+  // if they make a error break out of game loop
   // play game over
-  //start again ask user
+  // start again ask user
 }
 
 // need to wait for press
