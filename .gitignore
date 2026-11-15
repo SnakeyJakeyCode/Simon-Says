@@ -4,6 +4,8 @@
 .vscode/launch.json
 .vscode/ipch
 
+.history/
+
 # KiCad temporary and backup files
 *-backups/
 *.bak
