@@ -1,4 +1,16 @@
 #include <Arduino.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+
+#define OLED_RESET -1
+#define SCREEN_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT, &Wire, OLED_RESET);
+
 
 const int ledPins[4] = {16, 17, 18, 19};
 const int buttonPins[4] = {25, 26, 27, 32};
@@ -60,7 +72,7 @@ int waitForPress()
 
   return found; // then return the found value
 }
-void gameWin() {
+/* void gameWin() {
   Serial.printf("YOU WON!");
   for (int i = 0; i < ledPins.size(); i++)
   {
@@ -70,7 +82,7 @@ void gameWin() {
   }
   
   return;
-}
+} */
 
 void gameOver(int x)
 {
@@ -173,6 +185,7 @@ void gameLoop()
 
 void setup()
 {
+  // main board initalisation
   Serial.begin(115200);
   for (int i = 0; i < 4; i++)
   {
@@ -188,6 +201,22 @@ void setup()
 
   // declare the buzzerPin
   pinMode(buzzerPin, OUTPUT);
+
+  // OLED Screen setup 
+  
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for (;;); // halt if screen isnt found 
+  }
+
+  display.clearDisplay(); // clears the buffer 
+
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0,0);
+  display.println("Hello World!");
+  display.setRotation(2);
+  display.display();
 }
 
 void loop()
