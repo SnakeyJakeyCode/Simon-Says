@@ -92,7 +92,13 @@ void gameOver(int x)
   // game over seq is
   // flash all the lights at the same time
 
-  Serial.printf("Your score is: %d Good Job! \n! ", x);
+  Serial.printf("Your score is: %d Good Job! \n ", x);
+  display.clearDisplay();
+  display.setCursor(0,0);
+  display.print("GAME OVER\n\nYour score is: ");
+  display.print(x);
+  display.print("\n\nPress a button\nto play again!");
+  display.display();
 
   for (int i = 0; i < numberOfTimesToShow; i++) // total number of times
   {
@@ -140,6 +146,12 @@ void gameLoop()
     delay(800); // add a delay between the rounds at the start
     // show looop
     Serial.printf("Round: %d \n", counter);
+    display.setCursor(0,0);
+    display.clearDisplay();
+    display.print("Round: "); // for the oled screen round display 
+    display.print(counter);
+    display.display();
+
     for (int k = 0; k < counter; k++)
     {
       // as we increment k, we go up in our seq
@@ -163,6 +175,7 @@ void gameLoop()
       if (foundPress == sequence[j])
       {
         Serial.printf("Correct match!\n");
+       
         /* if (counter == seqSize) {
           gameWin();
         } */
@@ -170,6 +183,10 @@ void gameLoop()
       else
       {
         Serial.printf("Wrong press!\n");
+        display.clearDisplay();
+        display.setCursor(0,0);
+        display.print("Wrong Press!");
+        display.display(); 
 
         // when we call the game over pass the score value in
 
@@ -180,6 +197,11 @@ void gameLoop()
         return;
       }
     }
+    // show the user that they got the correct match
+    display.clearDisplay();
+    display.setCursor(0,0);
+    display.print("Correct Match!");
+    display.display();
   }
 }
 
@@ -214,8 +236,10 @@ void setup()
   display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
   display.setCursor(0,0);
-  display.println("Hello World!");
-  display.setRotation(2);
+  //display.setRotation(2);
+  display.clearDisplay();
+  display.setCursor(0,0);
+  display.println("Press a button\nto start!");
   display.display();
 }
 
