@@ -17,7 +17,8 @@ const int buttonPins[4] = {25, 26, 27, 32};
 const int buzzerPin = 23;
 const int freqArray[4] = {320, 420, 520, 620};
 const int gameOverTone = 200;
-const int seqSize = 20; // define how many seq or "rounds" for our game
+const int gameWinTone = 580;
+const int seqSize = 2; // define how many seq or "rounds" for our game
 int counter = 0;
 int sequence[seqSize] = {}; // to hold the seq of numbers
 
@@ -72,17 +73,40 @@ int waitForPress()
 
   return found; // then return the found value
 }
-/* void gameWin() {
+void gameWin() {
+  int ledArrayValues = 4;  // number of leds to go through
+  int numberOfTimesToShow = 3; // how many tiumes to do the flashing
+
   Serial.printf("YOU WON!");
-  for (int i = 0; i < ledPins.size(); i++)
+  display.clearDisplay();
+  display.setCursor(0,0);
+  display.print("YOU WON!!!\n\nYour score is: ");
+  display.print(seqSize);
+  display.print("\n\nPress a button\nto play again!");
+  display.display();
+
+for (int i = 0; i < numberOfTimesToShow; i++) // total number of times
   {
-     digitalWrite(ledPins[i], HIGH);
-     delay(100);
-     digitalWrite(ledPins[i], LOW);
+    // want to flash it for 3 times so do another for loop
+    // turn them on
+    // then wait a few seconds while they off to turn them on again
+    delay(400);
+    tone(buzzerPin, gameWinTone);           // turn the buzzer on as well
+    for (int y = 0; y < ledArrayValues; y++) // we want them to flash for 4 times
+    {
+      digitalWrite(ledPins[y], HIGH); // turn them all on
+    }
+    delay(400); // wait a few sec till we turn them off
+    for (int j = 0; j < ledArrayValues; j++)
+    {
+      digitalWrite(ledPins[j], LOW); // then turn them all off
+    }
+    // then turn the buzzer off
+    noTone(buzzerPin);
   }
   
   return;
-} */
+}
 
 void gameOver(int x)
 {
@@ -175,10 +199,6 @@ void gameLoop()
       if (foundPress == sequence[j])
       {
         Serial.printf("Correct match!\n");
-       
-        /* if (counter == seqSize) {
-          gameWin();
-        } */
       }
       else
       {
@@ -203,6 +223,7 @@ void gameLoop()
     display.print("Correct Match!");
     display.display();
   }
+  gameWin(); //call thegame win function once we reach the ends of the round and break out of the loop
 }
 
 void setup()
