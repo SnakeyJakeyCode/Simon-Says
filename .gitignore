@@ -6,6 +6,12 @@
 
 .history
 
+
+hardware/**/*-backups/
+hardware/**/fp-info-cache
+hardware/**/*.kicad_prl
+hardware/**/production/
+
 # KiCad temporary and backup files
 *-backups/
 *.bak
