@@ -14,7 +14,7 @@ So, i wanted to learn about PCB making and a little project for CAD, as well as 
 
 so i made simon says, starting as initally a online wokwi prototype, then to breadboard, then finally to pcb and a enclosure for the pcb 
 
-## Repository Layout
+## repository layout
 - `src/main.cpp`: game logic (PlatformIO, Arduino framework)
 - `hardware/`: KiCad schematic, PCB and custom ESP32 symbol/footprint
 - `enclosure/`: STL files for the base and top plate
