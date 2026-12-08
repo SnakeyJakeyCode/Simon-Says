@@ -2,7 +2,10 @@
 
 A four button memory game with a OLED score display screen, initally made in wokwi, to breadboard then a custom pcb and a 3D printed Enclosure
 
-## Insert Image 
+## Insert Image of Final JLC PCB and housing
+
+## Wokwi Prototype 
+<img width="367" height="315" alt="image" src="https://github.com/user-attachments/assets/bfe77c60-c31e-4909-b3c2-85f86c428325" />
 
 ## insert image of ki cad footprints
 <img width="540" height="412" alt="image" src="https://github.com/user-attachments/assets/d6939a39-46cb-452e-8f2e-62838a272233" />
