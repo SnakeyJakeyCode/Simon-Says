@@ -5,13 +5,13 @@ A four button memory game with a OLED score display screen, initally made in wok
 ## Insert Image of Final JLC PCB and housing
 
 ## Wokwi Prototype 
-<img width="367" height="315" alt="image" src="https://github.com/user-attachments/assets/bfe77c60-c31e-4909-b3c2-85f86c428325" />
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/bfe77c60-c31e-4909-b3c2-85f86c428325" />
 
 ## insert image of ki cad footprints
-<img width="540" height="412" alt="image" src="https://github.com/user-attachments/assets/d6939a39-46cb-452e-8f2e-62838a272233" />
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/d6939a39-46cb-452e-8f2e-62838a272233" />
 
 ## image of schematic
-<img width="524" height="181" alt="image" src="https://github.com/user-attachments/assets/0cf5d002-03f1-47eb-9b47-cd6641fb7ede" />
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/0cf5d002-03f1-47eb-9b47-cd6641fb7ede" />
 
 
 
