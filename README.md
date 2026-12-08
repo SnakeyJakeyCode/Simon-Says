@@ -4,7 +4,8 @@ A four button memory game with a OLED score display screen, initally made in wok
 
 ## Insert Image 
 
-## insert image of ki cad footpritns
+## insert image of ki cad footprints
+<img width="540" height="412" alt="image" src="https://github.com/user-attachments/assets/d6939a39-46cb-452e-8f2e-62838a272233" />
 
 ## image of schematic
 
