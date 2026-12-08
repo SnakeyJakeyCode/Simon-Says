@@ -13,6 +13,9 @@ A four button memory game with a OLED score display screen, initally made in wok
 ## image of schematic
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/0cf5d002-03f1-47eb-9b47-cd6641fb7ede" />
 
+## Housing made in OnShape
+<img width="443" height="279" alt="image" src="https://github.com/user-attachments/assets/ad62e5bd-37c2-453a-aed8-caafe4c16f4c" />
+
 
 
 ## why i did it
