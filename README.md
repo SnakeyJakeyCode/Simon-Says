@@ -8,6 +8,8 @@ A four button memory game with a OLED score display screen, initally made in wok
 <img width="540" height="412" alt="image" src="https://github.com/user-attachments/assets/d6939a39-46cb-452e-8f2e-62838a272233" />
 
 ## image of schematic
+<img width="524" height="181" alt="image" src="https://github.com/user-attachments/assets/0cf5d002-03f1-47eb-9b47-cd6641fb7ede" />
+
 
 
 ## why i did it
